@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="cobalto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel Worktech · Administración</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="adm">
+
+  <!-- Acceso -->
+  <section class="login" id="login" hidden>
+    <form class="login__card" id="loginForm">
+      <div class="brand"><span class="brand__mark" data-mark></span><span class="brand__name">worktech</span></div>
+      <h1 id="loginTitle">Panel de administración</h1>
+      <p id="loginHint">Ingresa con tu usuario de administrador.</p>
+      <label>Usuario<input name="usuario" autocomplete="username" required minlength="3"></label>
+      <label>Contraseña<input name="clave" type="password" autocomplete="current-password" required minlength="8"></label>
+      <label id="pass2Wrap" hidden>Repite la contraseña<input name="clave2" type="password" autocomplete="new-password" minlength="8"></label>
+      <p class="err" id="loginErr"></p>
+      <button class="btn btn--accent btn--block" type="submit" id="loginBtn">Ingresar</button>
+      <a class="login__back" href="tienda.html">← Volver a la tienda</a>
+    </form>
+  </section>
+
+  <!-- Panel -->
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <a class="brand brand--stage" href="index.html"><span class="brand__mark" data-mark></span><span class="brand__name">worktech</span></a>
+      <p class="side__tag">Administración</p>
+      <nav class="side__nav" id="sideNav">
+        <button data-view="resumen" class="is-on"><svg class="i" data-i="chart"></svg>Resumen</button>
+        <button data-view="pedidos"><svg class="i" data-i="receipt"></svg>Pedidos <b class="badge" id="newBadge"></b></button>
+        <button data-view="productos"><svg class="i" data-i="box"></svg>Productos</button>
+        <button data-view="categorias"><svg class="i" data-i="layers"></svg>Categorías</button>
+        <button data-view="cuenta"><svg class="i" data-i="lock"></svg>Mi cuenta</button>
+      </nav>
+      <div class="side__foot">
+        <a href="tienda.html" target="_blank" rel="noopener"><svg class="i" data-i="cart"></svg>Ver tienda</a>
+        <button id="logout"><svg class="i" data-i="arrow"></svg>Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <div><p class="eyebrow" id="viewEyebrow">Panel</p><h1 id="viewTitle">Resumen</h1></div>
+        <div class="top__user"><span id="userName"></span><span class="avatar" id="avatar"></span></div>
+      </header>
+
+      <!-- Resumen -->
+      <section class="view is-on" data-v="resumen">
+        <div class="kpis" id="kpis"></div>
+        <div class="two">
+          <div class="panel"><div class="panel__head"><h2>Últimos pedidos</h2><button class="link" data-go="pedidos">Ver todos →</button></div><div id="lastOrders"></div></div>
+          <div class="panel"><div class="panel__head"><h2>Stock bajo</h2><button class="link" data-go="productos">Ir a productos →</button></div><div id="lowStock"></div></div>
+        </div>
+      </section>
+
+      <!-- Pedidos -->
+      <section class="view" data-v="pedidos">
+        <div class="chips" id="orderFilter">
+          <button data-e="" class="is-on">Todos</button><button data-e="nuevo">Nuevos</button><button data-e="confirmado">Confirmados</button><button data-e="entregado">Entregados</button><button data-e="cancelado">Cancelados</button>
+        </div>
+        <div class="orders" id="orders"></div>
+      </section>
+
+      <!-- Productos -->
+      <section class="view" data-v="productos">
+        <div class="bar">
+          <label class="search"><svg class="i" data-i="search"></svg><input type="search" id="pq" placeholder="Buscar por nombre, marca o código"></label>
+          <select id="pcat"><option value="">Todas las categorías</option></select>
+          <button class="btn btn--accent btn--sm" id="newProd">+ Nuevo producto</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Producto</th><th>Categoría</th><th class="r">Precio</th><th class="c">Stock</th><th class="c">Visible</th><th></th></tr></thead>
+            <tbody id="prodRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Categorías -->
+      <section class="view" data-v="categorias">
+        <form class="bar" id="catForm">
+          <input name="nombre" placeholder="Nueva categoría (ej: Tablets)" required maxlength="60">
+          <select name="icono" id="catIcon"></select>
+          <button class="btn btn--accent btn--sm" type="submit">+ Agregar categoría</button>
+        </form>
+        <div class="cats-admin" id="catList"></div>
+      </section>
+
+      <!-- Cuenta -->
+      <section class="view" data-v="cuenta">
+        <form class="panel narrow" id="passForm">
+          <h2>Cambiar contraseña</h2>
+          <label>Contraseña actual<input name="actual" type="password" required autocomplete="current-password"></label>
+          <label>Nueva contraseña<input name="nueva" type="password" required minlength="8" autocomplete="new-password"></label>
+          <label>Repite la nueva contraseña<input name="nueva2" type="password" required minlength="8" autocomplete="new-password"></label>
+          <button class="btn btn--accent" type="submit">Guardar contraseña</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Editor de producto -->
+  <dialog class="modal" id="prodModal">
+    <form method="dialog" class="modal__card" id="prodForm">
+      <div class="modal__head"><h2 id="prodModalTitle">Nuevo producto</h2><button value="cancel" class="x" aria-label="Cerrar">✕</button></div>
+      <div class="modal__body">
+        <div class="imgbox">
+          <div class="imgbox__prev" id="imgPrev"><svg class="i" data-i="box"></svg></div>
+          <div>
+            <label class="btn btn--line btn--sm upload">Subir foto<input type="file" id="imgFile" accept="image/png,image/jpeg,image/webp" hidden></label>
+            <button type="button" class="link" id="imgClear">Quitar foto</button>
+            <small>PNG, JPG o WEBP · máx. 2.5 MB. Sin foto se muestra el ícono de la categoría.</small>
+          </div>
+        </div>
+        <label class="full">Nombre *<input name="name" required maxlength="140"></label>
+        <label>Categoría *<select name="cat" id="fCat" required></select></label>
+        <label>Marca<input name="brand" maxlength="80"></label>
+        <label class="full">Descripción<textarea name="desc" rows="3" maxlength="600"></textarea></label>
+        <label>Precio (Bs) *<input name="price" type="number" min="0" step="0.5" required></label>
+        <label>Precio anterior (oferta)<input name="oldPrice" type="number" min="0" step="0.5" placeholder="Opcional"></label>
+        <label>Stock *<input name="stock" type="number" min="0" step="1" required></label>
+        <label>Etiqueta<input name="tag" maxlength="30" placeholder="Ej: Oferta, Más vendido" list="tags"></label>
+        <datalist id="tags"><option value="Oferta"><option value="Más vendido"><option value="Nuevo"><option value="Recomendado"><option value="Digital"></datalist>
+        <div class="full checks">
+          <label><input type="checkbox" name="digital"> Producto digital (licencia)</label>
+          <label><input type="checkbox" name="service"> Es un servicio</label>
+          <label><input type="checkbox" name="activo" checked> Visible en la tienda</label>
+        </div>
+        <p class="err full" id="prodErr"></p>
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="link danger" id="prodDelete">Eliminar producto</button>
+        <span></span>
+        <button value="cancel" class="btn btn--line btn--sm">Cancelar</button>
+        <button type="submit" value="save" class="btn btn--accent btn--sm" id="prodSave">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

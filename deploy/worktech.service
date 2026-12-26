@@ -1,0 +1,15 @@
+# Servicio systemd para un VPS: copia a /etc/systemd/system/worktech.service
+# sudo systemctl enable --now worktech
+[Unit]
+Description=Worktech sitio web
+After=network.target
+
+[Service]
+WorkingDirectory=/var/www/worktech
+ExecStart=/usr/bin/node server.js
+Environment=PORT=5173 TRUST_PROXY=1 SITE_URL=https://www.tudominio.com
+Restart=always
+User=www-data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+# Base de datos y fotos subidas: se guardan en el servidor, no en el repositorio
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/backups/
+uploads/*
+!uploads/.gitkeep
+node_modules/
+.env
+.claude/
+*.log

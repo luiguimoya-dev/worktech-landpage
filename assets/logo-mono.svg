@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" role="img" aria-label="Worktech — Servicios y soporte técnico">
+  <text x="112" y="98" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="104" font-weight="800" letter-spacing="-5" fill="#111111" textLength="440" lengthAdjust="spacingAndGlyphs">worktech</text>
+  <g stroke="#111" stroke-width="3" stroke-linejoin="round" transform="translate(2 2) scale(.9)"><polygon fill="#ffffff" points="54,22 92.1,44 54,66 15.9,44"/><polygon fill="#111111" points="15.9,44 54,66 54,110 15.9,88"/><polygon fill="#555555" points="54,66 92.1,44 92.1,88 54,110"/><polygon fill="#ffffff" points="99,11 111.12,18 99,25 86.88,18"/><polygon fill="#111111" points="86.88,18 99,25 99,39 86.88,32"/><polygon fill="#555555" points="99,25 111.12,18 111.12,32 99,39"/></g>
+  <text x="116" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="5" fill="#111111" textLength="432">SERVICIOS &amp; SOPORTE TÉCNICO · SOFTWARE</text>
+</svg>

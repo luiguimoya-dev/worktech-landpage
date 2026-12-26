@@ -1,0 +1,15 @@
+{
+  "name": "worktech-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web, tienda y panel de administración de Worktech (servicio técnico y desarrollo de software, La Paz - El Alto).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "backup": "node tools/backup.js",
+    "reset-admin": "node tools/reset-admin.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

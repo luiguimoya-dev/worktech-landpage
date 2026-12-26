@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="cobalto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repuestos para Laptops y Computadoras en El Alto y La Paz | Tienda Worktech</title>
+  <meta name="description" content="Tienda de repuestos para laptops y computadoras en El Alto y La Paz: baterías, cargadores, pantallas, teclados, memorias RAM, discos SSD, insumos de impresoras y licencias originales. Pide por WhatsApp.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#2343c4">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_BO">
+  <meta property="og:site_name" content="Worktech">
+  <meta property="og:title" content="Tienda Worktech · Repuestos para laptops y computadoras">
+  <meta property="og:description" content="Baterías, cargadores, pantallas, RAM, SSD, insumos y licencias originales en El Alto y La Paz.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":["Store","ComputerStore"],"name":"Tienda Worktech","description":"Repuestos y accesorios para laptops, computadoras e impresoras, y licencias originales.","telephone":"+591 63077755","address":{"@type":"PostalAddress","streetAddress":"Villa Dolores, Calle 4 Nro. 38, Galería Nuevo Megacentro, Local 16","addressLocality":"El Alto","addressRegion":"La Paz","addressCountry":"BO"},"geo":{"@type":"GeoCoordinates","latitude":-16.5096255,"longitude":-68.1608075},"hasMap":"https://maps.app.goo.gl/gsH9xXUwfZKWoBp16"}</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/tienda.css">
+</head>
+<body class="shop-page">
+
+  <header class="header is-scrolled" id="header">
+    <div class="wrap header__inner">
+      <a href="index.html" class="brand" aria-label="Worktech, volver al inicio">
+        <span class="brand__mark" data-mark></span><span class="brand__name">worktech</span>
+      </a>
+      <span class="shop-label">Tienda</span>
+      <nav class="nav" id="nav">
+        <a href="index.html#servicios">Servicios</a>
+        <a href="index.html#express">Express</a>
+        <a href="index.html#desarrollo">Desarrollo</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <button class="cart-btn" id="cartBtn" aria-label="Abrir carrito">
+        <svg class="i" data-i="cart"></svg><span>Carrito</span><b class="cart-btn__n" id="cartCount">0</b>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap">
+      <div class="shop-hero">
+        <svg class="hero__cubes" id="shopCubes" aria-hidden="true"></svg>
+        <div class="shop-hero__text">
+          <p class="eyebrow eyebrow--stage">Tienda Worktech</p>
+          <h1>Repuestos, licencias<br>y servicios en un solo lugar.</h1>
+          <p>Agrega al carrito y envíanos tu pedido por WhatsApp. Te confirmamos stock, compatibilidad y entrega.</p>
+        </div>
+        <div class="shop-hero__perks">
+          <span><svg class="i" data-i="shield"></svg> Productos con garantía</span>
+          <span><svg class="i" data-i="wrench"></svg> Instalación disponible</span>
+          <span><svg class="i" data-i="home"></svg> Retiro en tienda o envío</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap shop">
+      <aside class="shop__side" id="side">
+        <p class="shop__side-title">Categorías</p>
+        <div class="cats" id="cats"></div>
+        <div class="help">
+          <b>¿No sabes cuál es compatible?</b>
+          <p>Envíanos el modelo o número de serie de tu equipo.</p>
+          <a href="https://wa.me/59163077755?text=Hola%20Worktech%2C%20quiero%20saber%20qu%C3%A9%20repuesto%20es%20compatible%20con%20mi%20equipo" target="_blank" rel="noopener">Preguntar por WhatsApp <svg class="i" data-i="arrow"></svg></a>
+        </div>
+        <div class="help help--ped">
+          <b>¿No está en la tienda?</b>
+          <p>Pedimos repuestos de laptops e impresoras. Llegan en <b>máximo 30 días</b>.</p>
+          <a href="index.html#apedido">Pedir un repuesto <svg class="i" data-i="arrow"></svg></a>
+        </div>
+      </aside>
+
+      <div class="shop__main">
+        <div class="toolbar">
+          <label class="search">
+            <svg class="i" data-i="search"></svg>
+            <input type="search" id="q" placeholder="Buscar: batería HP, SSD, Office…" aria-label="Buscar productos">
+          </label>
+          <select id="sort" aria-label="Ordenar">
+            <option value="rel">Destacados</option>
+            <option value="asc">Precio: menor a mayor</option>
+            <option value="desc">Precio: mayor a menor</option>
+            <option value="az">Nombre A–Z</option>
+          </select>
+        </div>
+        <p class="results" id="results"></p>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <div class="brand brand--stage"><span class="brand__mark" data-mark></span><span class="brand__name">worktech</span></div>
+        <p>Empresa de Servicios &amp; Soporte Técnico. La Paz - El Alto.</p>
+      </div>
+      <div>
+        <h4>Tienda</h4>
+        <a href="#" data-cat-link="baterias">Baterías</a>
+        <a href="#" data-cat-link="almacenamiento">Almacenamiento</a>
+        <a href="#" data-cat-link="licencias">Licencias</a>
+      </div>
+      <div>
+        <h4>Worktech</h4>
+        <a href="index.html#servicios">Servicio técnico</a>
+        <a href="index.html#desarrollo">Desarrollo de software</a>
+        <a href="index.html#recepcion">Cómo trabajamos</a>
+        <a href="terminos.html">Términos y condiciones</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="https://wa.me/59163077755" target="_blank" rel="noopener">63077755</a>
+        <a href="https://wa.me/59173030057" target="_blank" rel="noopener">73030057</a>
+        <a href="https://maps.app.goo.gl/gsH9xXUwfZKWoBp16" target="_blank" rel="noopener">Villa Dolores, Calle 4 Nro. 38, “Nuevo Megacentro” Local 16</a>
+      </div>
+    </div>
+    <p class="wrap footer__copy">© <span id="year"></span> Worktech · Precios en bolivianos (Bs), sujetos a confirmación de stock.</p>
+  </footer>
+
+  <!-- Carrito -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="cart" id="cart" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="cart__head">
+      <h2>Tu carrito</h2>
+      <button class="cart__close" id="cartClose" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="cart__body" id="cartBody"></div>
+    <form class="cart__foot" id="checkout">
+      <div class="cart__total"><span>Total</span><b id="cartTotal">Bs 0</b></div>
+      <label>Tu nombre<input name="nombre" required maxlength="80" placeholder="Nombre y apellido"></label>
+      <label>Celular / WhatsApp<input name="telefono" type="tel" inputmode="tel" maxlength="20" placeholder="Ej: 71234567"></label>
+      <div class="deliver">
+        <label><input type="radio" name="entrega" value="Retiro en tienda" checked> Retiro en tienda</label>
+        <label><input type="radio" name="entrega" value="Envío a domicilio"> Envío a domicilio</label>
+      </div>
+      <label class="cart__addr" id="addrWrap">Dirección / zona<input name="direccion" placeholder="Ej: Ciudad Satélite, plan 3"></label>
+      <button class="btn btn--accent btn--block" type="submit"><svg class="i" data-i="message"></svg> Enviar pedido por WhatsApp</button>
+      <p class="cart__note">Te confirmamos stock y forma de pago antes de entregar.</p>
+    </form>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <a class="wa" href="https://wa.me/59163077755?text=Hola%20Worktech" target="_blank" rel="noopener" aria-label="Enviar una consulta por WhatsApp">
+    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+  </a>
+
+  <script src="js/icons.js"></script>
+  <script src="js/tienda.js"></script>
+  <script src="js/wa-chat.js"></script>
+</body>
+</html>

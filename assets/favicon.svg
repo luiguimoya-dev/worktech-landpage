@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Worktech">
+  <!-- Cubo isométrico (hardware) + pieza que encaja (reparación y desarrollo) -->
+  <polygon fill="#a7a2f3" points="54,22 92.1,44 54,66 15.9,44"/><polygon fill="#4f46e5" points="15.9,44 54,66 54,110 15.9,88"/><polygon fill="#241f67" points="54,66 92.1,44 92.1,88 54,110"/><polygon fill="#ffc21a" points="99,11 111.12,18 99,25 86.88,18"/><polygon fill="#cc9b15" points="86.88,18 99,25 99,39 86.88,32"/><polygon fill="#997410" points="99,25 111.12,18 111.12,32 99,39"/>
+</svg>

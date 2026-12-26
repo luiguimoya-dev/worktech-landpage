@@ -1,0 +1,435 @@
+{
+  "tienda": "Worktech",
+  "moneda": "Bs",
+  "whatsapp": "59163077755",
+  "actualizado": "2026-12-09",
+  "nota": "Precios referenciales de ejemplo: edítalos antes de publicar.",
+  "categorias": [
+    {
+      "id": "baterias",
+      "nombre": "Baterías",
+      "icono": "zap"
+    },
+    {
+      "id": "cargadores",
+      "nombre": "Cargadores",
+      "icono": "plug"
+    },
+    {
+      "id": "pantallas",
+      "nombre": "Pantallas",
+      "icono": "monitor"
+    },
+    {
+      "id": "repuestos",
+      "nombre": "Repuestos de laptop",
+      "icono": "laptop"
+    },
+    {
+      "id": "ram",
+      "nombre": "Memorias RAM",
+      "icono": "ram"
+    },
+    {
+      "id": "almacenamiento",
+      "nombre": "Almacenamiento",
+      "icono": "drive"
+    },
+    {
+      "id": "impresoras",
+      "nombre": "Impresoras e insumos",
+      "icono": "printer"
+    },
+    {
+      "id": "accesorios",
+      "nombre": "Accesorios",
+      "icono": "box"
+    },
+    {
+      "id": "licencias",
+      "nombre": "Licencias",
+      "icono": "key"
+    },
+    {
+      "id": "servicios",
+      "nombre": "Servicios",
+      "icono": "wrench"
+    }
+  ],
+  "productos": [
+    {
+      "id": "WT-001",
+      "cat": "baterias",
+      "name": "Batería para laptop HP 15 (HT03XL)",
+      "brand": "Compatible HP",
+      "desc": "Batería de reemplazo 3 celdas, 41 Wh. Para HP 15/250 G7–G8.",
+      "price": 420,
+      "stock": 6,
+      "tag": "Más vendido"
+    },
+    {
+      "id": "WT-002",
+      "cat": "baterias",
+      "name": "Batería para laptop Dell Inspiron 15 (3HWPP)",
+      "brand": "Compatible Dell",
+      "desc": "Batería de reemplazo 3 celdas, 42 Wh.",
+      "price": 450,
+      "stock": 4
+    },
+    {
+      "id": "WT-003",
+      "cat": "baterias",
+      "name": "Batería para laptop Lenovo IdeaPad (L15M2PB2)",
+      "brand": "Compatible Lenovo",
+      "desc": "Batería de reemplazo 2 celdas, 30 Wh.",
+      "price": 390,
+      "stock": 3
+    },
+    {
+      "id": "WT-004",
+      "cat": "baterias",
+      "name": "Pila CMOS CR2032",
+      "brand": "Genérica",
+      "desc": "Pila de placa base para hora y configuración de BIOS.",
+      "price": 10,
+      "stock": 50
+    },
+    {
+      "id": "WT-005",
+      "cat": "cargadores",
+      "name": "Cargador HP 65W punta azul",
+      "brand": "Compatible HP",
+      "desc": "19.5V 3.33A, conector 4.5 mm.",
+      "price": 180,
+      "stock": 8
+    },
+    {
+      "id": "WT-006",
+      "cat": "cargadores",
+      "name": "Cargador Lenovo USB-C 65W",
+      "brand": "Compatible Lenovo",
+      "desc": "Carga rápida USB tipo C para laptops y celulares.",
+      "price": 220,
+      "stock": 5
+    },
+    {
+      "id": "WT-007",
+      "cat": "cargadores",
+      "name": "Cargador universal 90W con 8 puntas",
+      "brand": "Universal",
+      "desc": "Voltaje ajustable, compatible con la mayoría de marcas.",
+      "price": 150,
+      "stock": 10,
+      "oldPrice": 180,
+      "tag": "Oferta"
+    },
+    {
+      "id": "WT-008",
+      "cat": "pantallas",
+      "name": "Pantalla 15.6\" HD 30 pines",
+      "brand": "Universal",
+      "desc": "Panel LED slim 1366×768 para laptops de 15.6\".",
+      "price": 650,
+      "stock": 3
+    },
+    {
+      "id": "WT-009",
+      "cat": "pantallas",
+      "name": "Pantalla 14\" Full HD IPS 30 pines",
+      "brand": "Universal",
+      "desc": "Panel IPS 1920×1080, mejores colores y ángulos.",
+      "price": 780,
+      "stock": 2
+    },
+    {
+      "id": "WT-010",
+      "cat": "repuestos",
+      "name": "Teclado para HP 15-DA / 250 G7",
+      "brand": "Compatible HP",
+      "desc": "Teclado en español, sin marco.",
+      "price": 180,
+      "stock": 5
+    },
+    {
+      "id": "WT-011",
+      "cat": "repuestos",
+      "name": "Ventilador para laptop HP 15",
+      "brand": "Compatible HP",
+      "desc": "Ventilador de reemplazo para evitar sobrecalentamiento.",
+      "price": 120,
+      "stock": 4
+    },
+    {
+      "id": "WT-012",
+      "cat": "repuestos",
+      "name": "Bisagras para laptop (par)",
+      "brand": "Varias marcas",
+      "desc": "Consulta tu modelo para confirmar compatibilidad.",
+      "price": 150,
+      "stock": 6
+    },
+    {
+      "id": "WT-013",
+      "cat": "ram",
+      "name": "Memoria RAM 8 GB DDR4 SODIMM 3200",
+      "brand": "Kingston / Crucial",
+      "desc": "Para laptop. Ideal para ampliar a 16 GB.",
+      "price": 220,
+      "stock": 10,
+      "tag": "Más vendido"
+    },
+    {
+      "id": "WT-014",
+      "cat": "ram",
+      "name": "Memoria RAM 16 GB DDR4 SODIMM 3200",
+      "brand": "Kingston / Crucial",
+      "desc": "Para laptop. Multitarea fluida.",
+      "price": 420,
+      "stock": 6
+    },
+    {
+      "id": "WT-015",
+      "cat": "ram",
+      "name": "Memoria RAM 8 GB DDR4 DIMM 3200",
+      "brand": "Kingston / Crucial",
+      "desc": "Para PC de escritorio.",
+      "price": 210,
+      "stock": 8
+    },
+    {
+      "id": "WT-016",
+      "cat": "ram",
+      "name": "Memoria RAM 16 GB DDR5 SODIMM 4800",
+      "brand": "Kingston / Crucial",
+      "desc": "Para laptops de última generación.",
+      "price": 520,
+      "stock": 3
+    },
+    {
+      "id": "WT-017",
+      "cat": "almacenamiento",
+      "name": "SSD 480 GB SATA 2.5\"",
+      "brand": "Kingston / ADATA",
+      "desc": "Hasta 5 veces más rápido que un disco duro.",
+      "price": 260,
+      "stock": 12,
+      "tag": "Más vendido"
+    },
+    {
+      "id": "WT-018",
+      "cat": "almacenamiento",
+      "name": "SSD NVMe M.2 512 GB",
+      "brand": "Kingston / WD",
+      "desc": "Velocidades de hasta 3500 MB/s.",
+      "price": 330,
+      "stock": 8
+    },
+    {
+      "id": "WT-019",
+      "cat": "almacenamiento",
+      "name": "SSD NVMe M.2 1 TB",
+      "brand": "Kingston / WD",
+      "desc": "Gran capacidad y velocidad para trabajo y juegos.",
+      "price": 560,
+      "stock": 4
+    },
+    {
+      "id": "WT-020",
+      "cat": "almacenamiento",
+      "name": "Memoria USB 64 GB 3.2",
+      "brand": "Kingston / SanDisk",
+      "desc": "Para respaldo y transporte de archivos.",
+      "price": 60,
+      "stock": 20
+    },
+    {
+      "id": "WT-021",
+      "cat": "almacenamiento",
+      "name": "Memoria micro SD 128 GB",
+      "brand": "SanDisk",
+      "desc": "Clase 10, incluye adaptador SD.",
+      "price": 90,
+      "stock": 15
+    },
+    {
+      "id": "WT-022",
+      "cat": "impresoras",
+      "name": "Almohadillas para Epson L3110 / L3150",
+      "brand": "Compatible Epson",
+      "desc": "Kit de almohadillas de tinta residual.",
+      "price": 80,
+      "stock": 10
+    },
+    {
+      "id": "WT-023",
+      "cat": "impresoras",
+      "name": "Cabezal de impresión Epson L3110 / L3150",
+      "brand": "Compatible Epson",
+      "desc": "Cabezal de reemplazo. Instalación disponible.",
+      "price": 650,
+      "stock": 2
+    },
+    {
+      "id": "WT-024",
+      "cat": "impresoras",
+      "name": "Kit de tintas Epson 664 (4 colores)",
+      "brand": "Epson",
+      "desc": "Negro, cian, magenta y amarillo, 70 ml c/u.",
+      "price": 160,
+      "stock": 12
+    },
+    {
+      "id": "WT-025",
+      "cat": "impresoras",
+      "name": "Pasta térmica Arctic MX-4 4 g",
+      "brand": "Arctic",
+      "desc": "Alta conductividad para procesadores y GPU.",
+      "price": 70,
+      "stock": 15
+    },
+    {
+      "id": "WT-026",
+      "cat": "accesorios",
+      "name": "Mouse inalámbrico",
+      "brand": "Logitech / Genius",
+      "desc": "Receptor USB, batería de larga duración.",
+      "price": 60,
+      "stock": 15
+    },
+    {
+      "id": "WT-027",
+      "cat": "accesorios",
+      "name": "Cable HDMI 1.5 m",
+      "brand": "Genérico",
+      "desc": "Full HD y 4K.",
+      "price": 35,
+      "stock": 25
+    },
+    {
+      "id": "WT-028",
+      "cat": "accesorios",
+      "name": "Hub USB-C 6 en 1",
+      "brand": "Genérico",
+      "desc": "HDMI 4K, USB 3.0, lector SD y carga PD.",
+      "price": 150,
+      "stock": 5
+    },
+    {
+      "id": "WT-029",
+      "cat": "licencias",
+      "name": "Windows 11 Pro",
+      "brand": "Microsoft",
+      "desc": "Licencia original. Instalación y activación incluida.",
+      "price": 250,
+      "stock": 99,
+      "digital": true,
+      "tag": "Digital"
+    },
+    {
+      "id": "WT-030",
+      "cat": "licencias",
+      "name": "Windows 10 Pro",
+      "brand": "Microsoft",
+      "desc": "Licencia original. Instalación y activación incluida.",
+      "price": 200,
+      "stock": 99,
+      "digital": true,
+      "tag": "Digital"
+    },
+    {
+      "id": "WT-031",
+      "cat": "licencias",
+      "name": "Office 2021 Professional Plus",
+      "brand": "Microsoft",
+      "desc": "Word, Excel, PowerPoint, Outlook y más. Licencia permanente.",
+      "price": 280,
+      "stock": 99,
+      "digital": true,
+      "tag": "Digital"
+    },
+    {
+      "id": "WT-032",
+      "cat": "licencias",
+      "name": "Microsoft 365 Personal (1 año)",
+      "brand": "Microsoft",
+      "desc": "Apps de Office + 1 TB en OneDrive.",
+      "price": 450,
+      "stock": 99,
+      "digital": true,
+      "tag": "Digital"
+    },
+    {
+      "id": "WT-033",
+      "cat": "licencias",
+      "name": "Antivirus 1 año · 1 equipo",
+      "brand": "Marca reconocida",
+      "desc": "Protección contra virus y ransomware. Instalación incluida.",
+      "price": 180,
+      "stock": 99,
+      "digital": true,
+      "tag": "Digital"
+    },
+    {
+      "id": "WT-034",
+      "cat": "servicios",
+      "name": "Formateo e instalación de Windows",
+      "brand": "Worktech",
+      "desc": "Incluye drivers, actualizaciones y programas básicos.",
+      "price": 120,
+      "stock": 99,
+      "service": true
+    },
+    {
+      "id": "WT-035",
+      "cat": "servicios",
+      "name": "Mantenimiento preventivo de laptop",
+      "brand": "Worktech",
+      "desc": "Limpieza interna, pasta térmica y revisión general.",
+      "price": 150,
+      "stock": 99,
+      "service": true,
+      "tag": "Recomendado"
+    },
+    {
+      "id": "WT-036",
+      "cat": "servicios",
+      "name": "Mantenimiento preventivo de PC",
+      "brand": "Worktech",
+      "desc": "Limpieza interna, pasta térmica y ordenado de cables.",
+      "price": 130,
+      "stock": 99,
+      "service": true
+    },
+    {
+      "id": "WT-037",
+      "cat": "servicios",
+      "name": "Eliminación de virus y optimización",
+      "brand": "Worktech",
+      "desc": "Limpieza completa y equipo más rápido.",
+      "price": 100,
+      "stock": 99,
+      "service": true
+    },
+    {
+      "id": "WT-038",
+      "cat": "servicios",
+      "name": "Mantenimiento de impresora",
+      "brand": "Worktech",
+      "desc": "Limpieza de cabezales, purga y reseteo de almohadillas.",
+      "price": 120,
+      "stock": 99,
+      "service": true
+    },
+    {
+      "id": "WT-039",
+      "cat": "servicios",
+      "name": "Servicio Técnico Express (prioridad)",
+      "brand": "Worktech",
+      "desc": "Adicional para que tu equipo tenga prioridad en el taller.",
+      "price": 50,
+      "stock": 99,
+      "service": true,
+      "tag": "Express"
+    }
+  ]
+}
