@@ -33,11 +33,12 @@ Configúralas en el panel del hosting (ver `.env.example`):
    base de datos, las fotos y los archivos `.env`.
 2. Crea un servicio nuevo desde el repositorio. Detecta el `Dockerfile` automáticamente.
 3. Agrega un **volumen** montado en `/datos`.
-4. Agrega la variable `SITE_URL` con tu dominio. Las demás ya vienen en el `Dockerfile`.
+4. Agrega la variable `SITE_URL` con tu dominio. En **Railway** agrega también `RAILWAY_RUN_UID=0`: sin ella
+   el servidor no puede escribir en el volumen y no arranca. Las demás ya vienen en el `Dockerfile`.
 5. En *Settings → Domains* conecta tu dominio y copia los registros DNS que te indique en el panel
    de tu registrador de dominio.
-6. Abre `https://tudominio.com/admin.html` y crea la cuenta de administrador (la primera vez el
-   panel lo pide).
+6. **Apenas tengas la dirección pública**, abre `/admin.html` y crea la cuenta de administrador. Hasta que
+   lo hagas, cualquiera que entre a esa página podría crearla.
 
 Fly.io funciona igual: `fly launch`, `fly volumes create datos`, montar en `/datos`.
 

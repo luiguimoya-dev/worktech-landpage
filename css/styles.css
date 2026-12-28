@@ -2651,3 +2651,18 @@ h2 { font-family: var(--sans); letter-spacing: -.04em; }
 .anat__svg { max-height: 440px; }
 .anat.is-open .pc.is-on { transform: translate(var(--tx), calc(var(--ty) - 14px)); transition-delay: 0s; filter: drop-shadow(0 14px 12px rgba(35, 67, 196, .35)); }
 .anat .pc.is-on .bx polygon { stroke-width: 1.5; }
+
+/* v31 · Móvil: nada puede ensanchar la página (Safari de iPhone encogía todo el diseño) */
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+@media (max-width: 900px) {
+  .topbar__inner > a:first-child { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1080px) {
+  .header__inner { gap: 12px; }
+  .nav { gap: 0; }
+  .nav a { padding: 8px 7px; font-size: 13.5px; }
+  .header__cta { display: none; }
+  .header__shop { width: 40px; padding: 0; justify-content: center; }
+  .header__shop span { display: none; }
+}
+@media (max-width: 360px) { .perks { grid-template-columns: 1fr; } }

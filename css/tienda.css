@@ -83,8 +83,8 @@
 /* Carrito lateral */
 .scrim { position: fixed; inset: 0; z-index: 80; background: rgba(10, 8, 40, .45); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .25s; }
 .scrim.is-open { opacity: 1; pointer-events: auto; }
-.cart { position: fixed; top: 0; right: 0; bottom: 0; z-index: 90; width: min(420px, 100%); display: flex; flex-direction: column; background: var(--bg); box-shadow: -30px 0 60px -30px rgba(0, 0, 0, .5); transform: translateX(100%); transition: transform .3s cubic-bezier(.3, .9, .3, 1); }
-.cart.is-open { transform: none; }
+.cart { position: fixed; top: 0; right: 0; bottom: 0; z-index: 90; width: min(420px, 100%); display: flex; flex-direction: column; background: var(--bg); box-shadow: -30px 0 60px -30px rgba(0, 0, 0, .5); transform: translateX(100%); visibility: hidden; transition: transform .3s cubic-bezier(.3, .9, .3, 1), visibility 0s .3s; }
+.cart.is-open { transform: none; visibility: visible; transition-delay: 0s; }
 .cart__head { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px; border-bottom: 1px solid var(--line); }
 .cart__head h2 { font-size: 1.4rem; }
 .cart__close { width: 38px; height: 38px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); }
