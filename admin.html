@@ -11,6 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/documento.css">
+  <link rel="stylesheet" href="css/cotizaciones.css">
 </head>
 <body class="adm">
 
@@ -36,6 +38,7 @@
       <p class="side__tag">Administración</p>
       <nav class="side__nav" id="sideNav">
         <button data-view="resumen" class="is-on"><svg class="i" data-i="chart"></svg>Resumen</button>
+        <button data-view="cotizaciones"><svg class="i" data-i="ticket"></svg>Cotizaciones</button>
         <button data-view="pedidos"><svg class="i" data-i="receipt"></svg>Pedidos <b class="badge" id="newBadge"></b></button>
         <button data-view="productos"><svg class="i" data-i="box"></svg>Productos</button>
         <button data-view="categorias"><svg class="i" data-i="layers"></svg>Categorías</button>
@@ -60,6 +63,16 @@
           <div class="panel"><div class="panel__head"><h2>Últimos pedidos</h2><button class="link" data-go="pedidos">Ver todos →</button></div><div id="lastOrders"></div></div>
           <div class="panel"><div class="panel__head"><h2>Stock bajo</h2><button class="link" data-go="productos">Ir a productos →</button></div><div id="lowStock"></div></div>
         </div>
+      </section>
+
+      <!-- Cotizaciones -->
+      <section class="view" data-v="cotizaciones">
+        <div class="bar">
+          <label class="search"><svg class="i" data-i="search"></svg><input type="search" id="cotQ" placeholder="Buscar por cliente, celular, equipo, serie o código" aria-label="Buscar cotizaciones"></label>
+          <button class="btn btn--accent btn--sm" id="cotNew">+ Nueva cotización</button>
+        </div>
+        <div class="chips" id="cotFilter"></div>
+        <div class="orders" id="cotList"></div>
       </section>
 
       <!-- Pedidos -->
@@ -146,9 +159,80 @@
     </form>
   </dialog>
 
+  <!-- Editor de cotización -->
+  <dialog class="modal modal--cot" id="cotModal" aria-labelledby="cotTitle">
+    <form class="modal__card" id="cotForm">
+      <div class="modal__head">
+        <h2 id="cotTitle">Nueva cotización</h2>
+        <nav class="pasos" id="cotPasos" aria-label="Secciones"><button type="button" data-ir="sCliente"><b>1</b>Cliente</button><button type="button" data-ir="sEquipo"><b>2</b>Equipo</button><button type="button" data-ir="sDanos"><b>3</b>Estado</button><button type="button" data-ir="sServ"><b>4</b>Servicios</button><button type="button" data-ir="sRep"><b>5</b>Repuestos</button><button type="button" data-ir="sCierre"><b>6</b>Cierre</button></nav>
+        <button type="button" class="x" data-cerrar aria-label="Cerrar">✕</button>
+      </div>
+      <div class="ed">
+        <div class="ed__main" id="cotMain">
+          <section class="sec" id="sCliente"><h3><b>1</b>Cliente<small>Solo el nombre es obligatorio</small></h3>
+            <label>Nombre *<input name="cliente" required maxlength="80" autocomplete="off" list="listaCli" placeholder="Nombre y apellido"></label>
+            <label>Celular (WhatsApp)<input name="telefono" type="tel" maxlength="20" autocomplete="off" placeholder="Ahí se envían los documentos"><small class="aviso" id="celAviso" hidden>Revisa el número: un celular de Bolivia tiene 8 dígitos y empieza en 6 o 7.</small></label>
+            <label>Carnet<input name="carnet" maxlength="20" autocomplete="off" placeholder="Opcional"></label>
+            <label>Dirección<input name="direccion" maxlength="200" autocomplete="off" placeholder="Solo para servicio a domicilio"></label>
+            <div class="full tog"><label><input type="checkbox" name="garantia"><span>Viene por garantía</span></label><label><input type="checkbox" name="externo"><span>Servicio externo (a domicilio)</span></label></div>
+          </section>
+          <section class="sec" id="sEquipo"><h3><b>2</b>Equipo que deja<small>Un equipo por ticket</small></h3>
+            <div class="full eq" id="cotEquipo"></div>
+          </section>
+          <section class="sec" id="sDanos"><h3><b>3</b>Estado al recibir<small>Marca golpes, líquido, manchas y más</small></h3>
+            <div class="full" id="cotDanos"></div>
+            <label class="full">Otras observaciones del estado<input id="cotEstadoFisico" data-k="estado_fisico" maxlength="300" placeholder="Opcional"></label>
+          </section>
+          <section class="sec" id="sServ"><h3><b>4</b>Servicios a realizar<small>Toca los que necesite</small></h3>
+            <div class="full cot__grupo" id="cotServ"></div>
+          </section>
+          <section class="sec" id="sRep"><h3><b>5</b>Repuestos<small>Los que compre el cliente</small></h3>
+            <div class="full cot__grupo" id="cotRep"></div>
+          </section>
+          <section class="sec" id="sCierre"><h3><b>6</b>Cierre<small>Entrega y notas</small></h3>
+            <label>Descuento (Bs)<input name="descuento" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+            <label>Entrega estimada<input name="entrega" type="date"></label>
+            <label class="full">Observaciones para el cliente<textarea name="nota" rows="2" maxlength="600" placeholder="Aparece en la cotización y en la hoja de recepción"></textarea></label>
+            <label class="full">Nota interna<textarea name="nota_interna" rows="2" maxlength="600" placeholder="Solo la ves tú en el panel"></textarea></label>
+          </section>
+          <datalist id="listaServ"></datalist><datalist id="listaRep"></datalist><datalist id="listaCli"></datalist>
+        </div>
+        <aside class="res" aria-label="Resumen del ticket">
+          <label>Estado del ticket<select name="estado"></select></label>
+          <div id="cotResumen"></div>
+        </aside>
+      </div>
+      <p class="err cot__err" id="cotErr" role="alert"></p>
+      <div class="modal__foot ed__foot">
+        <div class="cot__tot" id="cotTotales" aria-live="polite"></div>
+        <button type="button" class="link danger" id="cotDelete">Eliminar</button>
+        <button type="submit" value="guardar" class="btn btn--line btn--sm">Guardar</button>
+        <button type="submit" value="ver" class="btn btn--dark btn--sm">Guardar y continuar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Documento: ver, enviar al cliente e imprimir -->
+  <dialog class="modal modal--cot modal--hoja" id="hojaModal" aria-label="Documento para el cliente">
+    <div class="modal__card">
+      <div class="modal__head"><div class="chips" id="hojaTabs"><button data-doc="recepcion">Hoja de recepción</button><button data-doc="cotizacion">Cotización</button></div><button type="button" class="x" id="hojaClose" aria-label="Cerrar">✕</button></div>
+      <div class="hoja__wrap" id="hojaPrev"></div>
+      <div class="env">
+        <div class="env__wa"><label for="waNum">Celular del cliente</label><input id="waNum" type="tel" maxlength="20" autocomplete="off" placeholder="Ej: 7XXXXXXX"><button type="button" class="btn btn--dark btn--sm" id="hojaWA"><svg class="i" data-i="message"></svg>Enviar por WhatsApp</button></div>
+        <div class="env__pr"><button type="button" class="btn btn--line btn--sm" id="hojaPrint"><svg class="i" data-i="printer"></svg>Imprimir</button><button type="button" class="btn btn--line btn--sm" id="hojaDos">Imprimir ambas hojas</button></div>
+        <p class="err" id="waErr" role="alert"></p>
+        <p class="env__i" id="waInfo" hidden>Estás en el panel de tu computadora: el mensaje lleva todo el detalle, pero no el enlace para abrir e imprimir los documentos. El enlace se incluye desde la página publicada.</p>
+      </div>
+    </div>
+  </dialog>
+  <div id="printArea"></div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/icons.js"></script>
   <script src="js/admin.js"></script>
+  <script src="js/diagramas.js"></script>
+  <script src="js/documento.js"></script>
+  <script src="js/cotizaciones.js"></script>
 </body>
 </html>

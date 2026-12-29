@@ -48,11 +48,32 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS pedido_items (
     id INTEGER PRIMARY KEY AUTOINCREMENT, pedido_id INTEGER NOT NULL REFERENCES pedidos(id) ON DELETE CASCADE,
     producto_id TEXT NOT NULL, nombre TEXT NOT NULL, precio REAL NOT NULL, cantidad INTEGER NOT NULL);
+  CREATE TABLE IF NOT EXISTS cotizaciones (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, cliente TEXT NOT NULL, carnet TEXT NOT NULL DEFAULT '', telefono TEXT NOT NULL DEFAULT '', direccion TEXT NOT NULL DEFAULT '',
+    garantia INTEGER NOT NULL DEFAULT 0, externo INTEGER NOT NULL DEFAULT 0,
+    estado TEXT NOT NULL DEFAULT 'recibido', descuento REAL NOT NULL DEFAULT 0, total REAL NOT NULL DEFAULT 0,
+    entrega TEXT NOT NULL DEFAULT '', nota TEXT NOT NULL DEFAULT '', nota_interna TEXT NOT NULL DEFAULT '',
+    creado TEXT NOT NULL DEFAULT (datetime('now')), actualizado TEXT NOT NULL DEFAULT (datetime('now')));
+  CREATE TABLE IF NOT EXISTS cotizacion_equipos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, cotizacion_id INTEGER NOT NULL REFERENCES cotizaciones(id) ON DELETE CASCADE, pos INTEGER NOT NULL,
+    tipo TEXT NOT NULL, marca TEXT NOT NULL DEFAULT '', modelo TEXT NOT NULL DEFAULT '', serie TEXT NOT NULL DEFAULT '',
+    falla TEXT NOT NULL DEFAULT '', accesorios TEXT NOT NULL DEFAULT '', estado_fisico TEXT NOT NULL DEFAULT '',
+    detalle TEXT NOT NULL DEFAULT '{}', marcas TEXT NOT NULL DEFAULT '[]');
+  CREATE TABLE IF NOT EXISTS cotizacion_items (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, cotizacion_id INTEGER NOT NULL REFERENCES cotizaciones(id) ON DELETE CASCADE,
+    tipo TEXT NOT NULL DEFAULT 'servicio', descripcion TEXT NOT NULL, cantidad INTEGER NOT NULL, precio REAL NOT NULL, por_definir INTEGER NOT NULL DEFAULT 0);
+  CREATE INDEX IF NOT EXISTS ix_cot_equipos ON cotizacion_equipos (cotizacion_id);
+  CREATE INDEX IF NOT EXISTS ix_cot_items ON cotizacion_items (cotizacion_id);
   CREATE TABLE IF NOT EXISTS usuarios (
     id INTEGER PRIMARY KEY AUTOINCREMENT, usuario TEXT NOT NULL UNIQUE, hash TEXT NOT NULL, salt TEXT NOT NULL,
     creado TEXT NOT NULL DEFAULT (datetime('now')));
   CREATE TABLE IF NOT EXISTS sesiones (token TEXT PRIMARY KEY, usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE, expira INTEGER NOT NULL);
 `);
+
+// Columnas agregadas después de crear una tabla: se suman a las bases que ya existen
+for (const [tabla, col, def] of [["cotizacion_equipos", "detalle", "TEXT NOT NULL DEFAULT '{}'"], ["cotizacion_equipos", "marcas", "TEXT NOT NULL DEFAULT '[]'"],
+  ["cotizacion_items", "tipo", "TEXT NOT NULL DEFAULT 'servicio'"], ["cotizacion_items", "por_definir", "INTEGER NOT NULL DEFAULT 0"], ["cotizaciones", "token", "TEXT NOT NULL DEFAULT ''"]])
+  if (!db.prepare(`PRAGMA table_info(${tabla})`).all().some(c => c.name === col)) db.exec(`ALTER TABLE ${tabla} ADD COLUMN ${col} ${def}`);
 
 // Carga inicial desde data/productos.json (solo si la base está vacía)
 if (db.prepare("SELECT COUNT(*) n FROM categorias").get().n === 0) {
@@ -181,6 +202,78 @@ function nextProductId() {
 const ESTADOS = ["nuevo", "confirmado", "entregado", "cancelado"];
 const pedidoCode = id => "P-" + String(id).padStart(5, "0");
 
+// Cotizaciones: un ticket por equipo, con los servicios y repuestos que hagan falta
+const COT_ESTADOS = ["recibido", "cotizado", "aprobado", "reparacion", "listo", "entregado", "cancelado"];
+// Características opcionales; el panel muestra solo las que corresponden a cada tipo de equipo
+const EQ_DETALLE = ["procesador", "placa", "ram", "video", "pantalla", "fuente", "refrigeracion", "sistema", "impresion", "funciones", "conexion", "tintas", "contador", "capacidad"];
+const eqDetalle = d => {
+  const o = {}; if (!d || typeof d !== "object") return o;
+  for (const k of EQ_DETALLE) { const v = str(d[k], 100); if (v) o[k] = v; }
+  const discos = (Array.isArray(d.discos) ? d.discos : []).slice(0, 8).map(x => str(x, 100)).filter(Boolean); if (discos.length) o.discos = discos;
+  return o;
+};
+// Marcas sobre el dibujo del equipo: vista, posición (0 a 1) y código de la hoja de recepción
+const eqMarcas = l => (Array.isArray(l) ? l : []).slice(0, 80)
+  .filter(m => m && /^[a-z-]{1,20}$/.test(m.v) && /^[ADEFGLMRSO]$/.test(m.c) && [m.x, m.y].every(n => typeof n === "number" && n >= 0 && n <= 1))
+  .map(m => ({ v: m.v, x: Math.round(m.x * 1000) / 1000, y: Math.round(m.y * 1000) / 1000, c: m.c }));
+const cotCode = id => "COT-" + String(id).padStart(5, "0");
+const cents = n => Math.round(n * 100) / 100;
+function cotInput(b) {
+  const c = {
+    cliente: str(b.cliente, 80), carnet: str(b.carnet, 20), telefono: str(b.telefono, 20).replace(/[^\d+ ]/g, ""), direccion: str(b.direccion, 200),
+    estado: COT_ESTADOS.includes(b.estado) ? b.estado : "recibido", descuento: cents(Number(b.descuento || 0)),
+    entrega: /^\d{4}-\d{2}-\d{2}$/.test(b.entrega || "") ? b.entrega : "", garantia: b.garantia ? 1 : 0, externo: b.externo ? 1 : 0, nota: str(b.nota, 600), nota_interna: str(b.nota_interna, 600),
+  };
+  if (!c.cliente) return { error: "Escribe el nombre del cliente" };
+  const eq = Array.isArray(b.equipos) ? b.equipos : [], it = Array.isArray(b.items) ? b.items : [];
+  if (!eq.length && !it.length) return { error: "Escribe qué equipo es, o agrega un servicio o repuesto" };
+  if (eq.length > 1) return { error: "Cada ticket es para un solo equipo" };
+  if (it.length > 200) return { error: "Demasiados servicios en una sola cotización" };
+  c.equipos = eq.map(e => ({ tipo: str(e?.tipo, 40), marca: str(e?.marca, 60), modelo: str(e?.modelo, 80), serie: str(e?.serie, 60),
+    falla: str(e?.falla, 400), accesorios: str(e?.accesorios, 300), estado_fisico: str(e?.estado_fisico, 300),
+    detalle: eqDetalle(e?.detalle), marcas: eqMarcas(e?.marcas) }));
+  if (c.equipos.some(e => !e.tipo)) return { error: "Indica qué tipo de equipo es" };
+  c.items = it.map(i => ({ tipo: i?.tipo === "repuesto" ? "repuesto" : "servicio", por_definir: i?.precio === null || i?.precio === "" ? 1 : 0,
+    descripcion: str(i?.descripcion, 200), cantidad: Number(i?.cantidad), precio: cents(Number(i?.precio)) }));
+  for (const i of c.items) {
+    if (!i.descripcion) return { error: "Hay un servicio o repuesto sin nombre" };
+    if (!Number.isInteger(i.cantidad) || i.cantidad < 1 || i.cantidad > 999) return { error: `Cantidad no válida en “${i.descripcion}”` };
+    if (!Number.isFinite(i.precio) || i.precio < 0 || i.precio > 1e6) return { error: `Precio no válido en “${i.descripcion}”` };
+  }
+  const subtotal = cents(c.items.reduce((a, i) => a + i.precio * i.cantidad, 0));
+  if (!Number.isFinite(c.descuento) || c.descuento < 0) return { error: "Descuento no válido" };
+  if (c.descuento > subtotal) return { error: "El descuento no puede ser mayor que el subtotal" };
+  c.total = cents(subtotal - c.descuento);
+  return { c };
+}
+function cotFull(id) {
+  const c = db.prepare("SELECT * FROM cotizaciones WHERE id = ?").get(id);
+  if (c && !c.token) { // clave larga al azar para el enlace que se envía al cliente
+    c.token = crypto.randomBytes(16).toString("hex");
+    db.prepare("UPDATE cotizaciones SET token = ? WHERE id = ?").run(c.token, id);
+  }
+  return c && { ...c, codigo: cotCode(c.id),
+    equipos: db.prepare("SELECT tipo, marca, modelo, serie, falla, accesorios, estado_fisico, detalle, marcas FROM cotizacion_equipos WHERE cotizacion_id = ? ORDER BY pos").all(id)
+      .map(e => ({ ...e, detalle: JSON.parse(e.detalle), marcas: JSON.parse(e.marcas) })),
+    items: db.prepare("SELECT tipo, descripcion, cantidad, precio, por_definir FROM cotizacion_items WHERE cotizacion_id = ? ORDER BY id").all(id)
+      .map(({ por_definir, ...i }) => ({ ...i, precio: por_definir ? null : i.precio })) };
+}
+function cotSave(c, id) {
+  const v = [c.garantia, c.externo, c.cliente, c.carnet, c.telefono, c.direccion, c.estado, c.descuento, c.total, c.entrega, c.nota, c.nota_interna];
+  db.exec("BEGIN");
+  if (id) {
+    db.prepare("UPDATE cotizaciones SET garantia=?, externo=?, cliente=?, carnet=?, telefono=?, direccion=?, estado=?, descuento=?, total=?, entrega=?, nota=?, nota_interna=?, actualizado=datetime('now') WHERE id=?").run(...v, id);
+    db.prepare("DELETE FROM cotizacion_equipos WHERE cotizacion_id = ?").run(id);
+    db.prepare("DELETE FROM cotizacion_items WHERE cotizacion_id = ?").run(id);
+  } else id = Number(db.prepare("INSERT INTO cotizaciones (garantia, externo, cliente, carnet, telefono, direccion, estado, descuento, total, entrega, nota, nota_interna) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").run(...v).lastInsertRowid);
+  const ie = db.prepare("INSERT INTO cotizacion_equipos (cotizacion_id, pos, tipo, marca, modelo, serie, falla, accesorios, estado_fisico, detalle, marcas) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+  c.equipos.forEach((e, i) => ie.run(id, i, e.tipo, e.marca, e.modelo, e.serie, e.falla, e.accesorios, e.estado_fisico, JSON.stringify(e.detalle), JSON.stringify(e.marcas)));
+  const ii = db.prepare("INSERT INTO cotizacion_items (cotizacion_id, tipo, descripcion, cantidad, precio, por_definir) VALUES (?, ?, ?, ?, ?, ?)");
+  c.items.forEach(i => ii.run(id, i.tipo, i.descripcion, i.cantidad, i.precio, i.por_definir));
+  db.exec("COMMIT");
+  return cotFull(id);
+}
+
 // ---------- Rutas de la API ----------
 async function api(req, res, url) {
   const { pathname } = url, m = req.method;
@@ -216,6 +309,14 @@ async function api(req, res, url) {
     items.forEach(i => ins.run(r.lastInsertRowid, i.id, i.nombre, i.precio, i.cantidad));
     db.exec("COMMIT");
     return send(res, 201, { codigo: pedidoCode(r.lastInsertRowid), total, items });
+  }
+
+  // Documento del cliente: solo con el enlace que se le envió; sin carnet, dirección, celular ni nota interna
+  if (m === "GET" && seg[1] === "ticket") {
+    const r = /^[0-9a-f]{32}$/.test(seg[2] || "") && db.prepare("SELECT id FROM cotizaciones WHERE token = ?").get(seg[2]);
+    if (!r) return fail(res, 404, "Este enlace no es válido o el ticket ya no existe");
+    const { codigo, cliente, creado, entrega, garantia, externo, estado, descuento, total, nota, equipos, items } = cotFull(r.id);
+    return send(res, 200, { codigo, cliente, creado, entrega, garantia, externo, estado, descuento, total, nota, equipos, items }, { "X-Robots-Tag": "noindex" });
   }
 
   // --- Administración: sesión ---
@@ -358,6 +459,48 @@ async function api(req, res, url) {
       db.exec("COMMIT");
       return send(res, 200, { ok: true, estado, stockDescontado: !!descontado });
     }
+  }
+
+  // Cotizaciones
+  if (sub[0] === "cotizaciones") {
+    const id = Number(sub[1]);
+    if (m === "GET" && !sub[1]) {
+      const estado = url.searchParams.get("estado"), q = str(url.searchParams.get("q"), 60).toLowerCase();
+      const rows = db.prepare("SELECT * FROM cotizaciones ORDER BY id DESC").all();
+      const cuenta = {}; rows.forEach(r => { cuenta[r.estado] = (cuenta[r.estado] || 0) + 1; });
+      const eq = db.prepare("SELECT tipo, marca, modelo, serie, falla FROM cotizacion_equipos WHERE cotizacion_id = ? ORDER BY pos");
+      const lista = rows.filter(r => !COT_ESTADOS.includes(estado) || r.estado === estado)
+        .map(r => ({ id: r.id, codigo: cotCode(r.id), cliente: r.cliente, telefono: r.telefono, estado: r.estado, total: r.total, entrega: r.entrega, creado: r.creado, equipos: eq.all(r.id) }))
+        .filter(r => !q || [r.codigo, r.cliente, r.telefono, ...r.equipos.flatMap(e => [e.tipo, e.marca, e.modelo, e.serie])].join(" ").toLowerCase().includes(q));
+      return send(res, 200, { cuenta, lista: lista.slice(0, 200), encontradas: lista.length });
+    }
+    if (m === "GET" && sub[1] === "ayuda") { // para registrar más rápido: últimos precios usados y clientes que ya vinieron
+      const precios = {}, clientes = new Map();
+      db.prepare("SELECT descripcion, precio FROM cotizacion_items WHERE por_definir = 0 ORDER BY id DESC LIMIT 2000").all().forEach(i => { precios[i.descripcion] ??= i.precio; });
+      db.prepare("SELECT cliente, carnet, telefono, direccion FROM cotizaciones ORDER BY id DESC LIMIT 2000").all().forEach(c => { if (!clientes.has(c.cliente)) clientes.set(c.cliente, c); });
+      return send(res, 200, { precios, clientes: [...clientes.values()].slice(0, 500) });
+    }
+    if (m === "POST" && !sub[1]) {
+      const { c, error } = cotInput(await readBody(req)); if (error) return fail(res, 400, error);
+      return send(res, 201, cotSave(c));
+    }
+    if (sub[1] && !(Number.isInteger(id) && db.prepare("SELECT 1 FROM cotizaciones WHERE id = ?").get(id))) return fail(res, 404, "Cotización no encontrada");
+    if (m === "GET") return send(res, 200, cotFull(id));
+    if (m === "PUT") {
+      const { c, error } = cotInput(await readBody(req)); if (error) return fail(res, 400, error);
+      return send(res, 200, cotSave(c, id));
+    }
+    if (m === "PATCH") { // cambio rápido de estado
+      const b = await readBody(req);
+      if (b.telefono !== undefined) { // número corregido al enviar por WhatsApp
+        db.prepare("UPDATE cotizaciones SET telefono = ?, actualizado = datetime('now') WHERE id = ?").run(str(b.telefono, 20).replace(/[^\d+ ]/g, ""), id);
+        return send(res, 200, { ok: true });
+      }
+      if (!COT_ESTADOS.includes(b.estado)) return fail(res, 400, "Estado no válido");
+      db.prepare("UPDATE cotizaciones SET estado = ?, actualizado = datetime('now') WHERE id = ?").run(b.estado, id);
+      return send(res, 200, { ok: true });
+    }
+    if (m === "DELETE") { db.prepare("DELETE FROM cotizaciones WHERE id = ?").run(id); return send(res, 200, { ok: true }); }
   }
 
   // Imágenes de productos

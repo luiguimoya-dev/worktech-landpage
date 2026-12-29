@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#2343c4">
+  <title>Tu ticket | Worktech</title>
+  <meta property="og:title" content="Tu cotización y hoja de recepción | Worktech">
+  <meta property="og:description" content="Ábrelas, descárgalas o imprímelas desde tu celular.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/documento.css">
+  <style>
+    body { min-height: 100vh; background: var(--surface-2); }
+    .tk { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; padding: 12px; background: var(--stage); }
+    .tk div { display: flex; gap: 6px; } .tk[hidden], .tk [hidden] { display: none; }
+    .tk button { padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #fff; border: 1.5px solid rgba(255, 255, 255, .45); }
+    .tk button.is-on, .tk #tkPrint { background: #fff; color: #1a34a8; border-color: #fff; }
+    .tk button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    main { padding: 18px 10px 40px; } .tk__msg { max-width: 460px; margin: 12vh auto; padding: 0 20px; text-align: center; }
+    .tk__msg h1 { margin-bottom: 10px; font-size: 1.4rem; } .tk__msg .btn { margin-top: 18px; }
+    @media print { .tk { display: none; } body { background: #fff; } main { padding: 0; } }
+  </style>
+</head>
+<body>
+  <nav class="tk" id="tk" hidden aria-label="Documentos"><div id="tkTabs"><button data-doc="cotizacion">Cotización</button><button data-doc="recepcion">Hoja de recepción</button></div><button id="tkPrint">Imprimir o guardar PDF</button></nav>
+  <main id="tkDoc"><p class="tk__msg">Cargando tu ticket…</p></main>
+  <script src="js/icons.js"></script>
+  <script src="js/diagramas.js"></script>
+  <script src="js/documento.js"></script>
+  <script src="js/ticket.js"></script>
+</body>
+</html>

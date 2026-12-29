@@ -1,0 +1,65 @@
+/* ===== Worktech · Cotización y hoja de recepción (pantalla y papel) ===== */
+.hoja__wrap { overflow: auto; padding: 18px; background: var(--surface-2); }
+.hoja { max-width: 760px; margin: 0 auto; padding: 32px; background: #fff; color: #0f1d57; font-size: 13px; line-height: 1.5; border-radius: 8px; overflow-wrap: anywhere; }
+.hoja header { all: unset; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 14px; border-bottom: 3px solid #2343c4; }
+.hoja__logo { display: flex; align-items: center; gap: 10px; font-size: 24px; letter-spacing: -.04em; }
+.hoja__logo svg { width: 42px; height: 42px; } .hoja__logo b, .hoja th { white-space: nowrap; }
+.hoja__id { text-align: right; } .hoja__id h1 { font-size: 20px; letter-spacing: -.02em; line-height: 1.3; } .hoja__id b { color: #2343c4; font-size: 15px; } .hoja__id small { display: block; color: #4d5b85; }
+.hoja__dir { margin: 10px 0 16px; font-size: 11.5px; color: #4d5b85; }
+.hoja__cli { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 16px; padding: 14px 16px; border-radius: 10px; background: #eef3fb; }
+.hoja__cli dt { font-size: 11px; color: #4d5b85; } .hoja__cli dd { margin: 0; font-weight: 600; }
+.hoja h2 { margin: 18px 0 8px; font-size: 14px; line-height: 1.3; color: #2343c4; }
+.hoja__eq { padding: 10px 14px; border: 1px solid #d3ddef; border-radius: 10px; break-inside: avoid; }
+.hoja__eq span { margin-left: 10px; color: #4d5b85; font-size: 12px; } .hoja__eq i, .hoja__dano i { font-style: normal; color: #4d5b85; }
+.hoja__spec { display: flex; flex-wrap: wrap; gap: 0 16px; } .hoja .hoja__spec span { margin: 0; color: inherit; font-size: inherit; }
+.hoja table { width: 100%; border-collapse: collapse; }
+.hoja th, .hoja td { padding: 8px 10px; text-align: right; } .hoja th { font-size: 11.5px; background: #2343c4; color: #fff; } .hoja td { border-bottom: 1px solid #d3ddef; white-space: nowrap; }
+.hoja th:first-child, .hoja td:first-child { text-align: left; white-space: normal; }
+.hoja tr { break-inside: avoid; } .hoja tr.g td { background: #eef3fb; font-weight: 700; }
+.hoja__tot { width: min(260px, 100%); margin: 10px 0 0 auto; display: grid; gap: 4px; break-inside: avoid; }
+.hoja__tot span, .hoja__tot strong { display: flex; justify-content: space-between; padding: 0 10px; }
+.hoja__tot strong { padding: 9px 10px; border-radius: 8px; font-size: 16px; background: #2343c4; color: #fff; }
+.hoja__nota { white-space: pre-line; }
+.hoja__cond { margin: 20px 0 0; padding-left: 16px; font-size: 11.5px; color: #4d5b85; list-style: disc; break-inside: avoid; }
+.hoja__firmas { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 60px; text-align: center; font-size: 12px; break-inside: avoid; }
+.hoja__firmas span { padding-top: 6px; border-top: 1px solid #0f1d57; }
+.hoja__re { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; break-inside: avoid; break-before: avoid; }
+.hoja__re div { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 14px; padding: 10px 12px 8px; border: 1px solid #d3ddef; border-radius: 10px; font-size: 11px; text-align: center; }
+.hoja__re b { grid-column: 1 / -1; margin-bottom: 4px; color: #2343c4; font-size: 12.5px; }
+.hoja__re span { padding-top: 4px; border-top: 1px solid #0f1d57; } .hoja__re span:nth-of-type(1) { grid-column: 1 / -1; }
+
+/* Dibujo del equipo con sus marcas */
+.dg { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.dg__v { flex: calc(var(--w) / var(--h)) 1 calc(var(--w) * .95px); min-width: 0; max-width: calc(var(--w) * 1.45px); margin: 0; }
+.dg__b { position: relative; aspect-ratio: var(--w) / var(--h); }
+.dg svg { display: block; width: 100%; height: 100%; }
+.dg figcaption { margin-top: 4px; text-align: center; font-size: 12px; color: #4d5b85; }
+.d1, .d2, .d3 { stroke: #6f82b8; stroke-width: 1; } .d1 { fill: #f7f9fe; } .d2 { fill: #dce6f5; } .d3 { fill: #b9c8ea; }
+.dl { fill: none; stroke: #6f82b8; stroke-width: 1.2; } .dt { font: 600 13px var(--sans); fill: #6f82b8; }
+.dg__m { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; padding: 0; display: grid; place-items: center; border-radius: 50%; font-size: 12px; font-weight: 800; line-height: 1; color: #fff; background: #d93a28; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(15, 29, 87, .4); }
+.hoja__dano { padding: 12px 14px; border: 1px solid #d3ddef; border-radius: 10px; break-inside: avoid; }
+.hoja .dg { gap: 8px 14px; } .hoja .dg__v { flex: 0 1 calc(var(--w) * .82px); } .hoja .dg figcaption { margin-top: 1px; font-size: 10px; }
+.hoja .dg__m { width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px; font-size: 9.5px; border-width: 1.5px; box-shadow: none; }
+.hoja__ley { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12px; } .hoja__ley b { color: #d93a28; }
+
+@media screen and (max-width: 760px) {
+  .hoja__wrap { padding: 8px; } .hoja { padding: 18px 14px; } .hoja__cli { grid-template-columns: 1fr 1fr; }
+  .hoja th, .hoja td { padding: 7px 5px; font-size: 11.5px; } .hoja__firmas { gap: 24px; } .hoja__re { grid-template-columns: 1fr; }
+  .hoja__id h1 { font-size: 17px; } .hoja__logo { gap: 6px; font-size: 17px; } .hoja__logo svg { width: 32px; height: 32px; }
+}
+#printArea { display: none; }
+@page { size: letter; margin: 9mm 11mm; }
+@media print {
+  body.printing { background: #fff; }
+  body.printing > :not(#printArea) { display: none !important; }
+  body.printing #printArea { display: block; }
+  .hoja { max-width: none; padding: 0; font-size: 12px; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hoja + .hoja { break-before: page; }
+  .hoja__dir { margin: 8px 0 10px; }
+  .hoja__cli { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 14px; padding: 8px 12px; }
+  .hoja h2 { margin: 9px 0 4px; break-after: avoid; }
+  .hoja__eq { padding: 7px 12px; } .hoja td, .hoja th { padding: 4px 10px; }
+  .hoja .dg { gap: 6px 12px; } .hoja .dg__v { flex-basis: calc(var(--w) * .72px); } .hoja__dano { padding: 8px 12px 6px; } .hoja__ley { margin-top: 4px; }
+  .hoja__cond { columns: 2; column-gap: 28px; margin-top: 9px; font-size: 10px; } .hoja__cond li { break-inside: avoid; }
+  .hoja__re { margin-top: 9px; } .hoja__firmas { margin-top: 0; padding-top: 48px; break-before: avoid; }
+}

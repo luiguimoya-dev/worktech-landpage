@@ -53,14 +53,14 @@ function enter(usuario) {
 }
 
 // ---------- Navegación ----------
-const TITLES = { resumen: "Resumen", pedidos: "Pedidos", productos: "Productos", categorias: "Categorías", cuenta: "Mi cuenta" };
+const TITLES = { resumen: "Resumen", cotizaciones: "Cotizaciones", pedidos: "Pedidos", productos: "Productos", categorias: "Categorías", cuenta: "Mi cuenta" };
 function go(view) {
   if (!TITLES[view]) view = "resumen";
   document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("is-on", b.dataset.view === view));
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("is-on", v.dataset.v === view));
   $("viewTitle").textContent = TITLES[view];
   history.replaceState(null, "", "#" + view);
-  ({ resumen: loadResumen, pedidos: loadPedidos, productos: loadProductos, categorias: loadCategorias })[view]?.();
+  ({ resumen: loadResumen, cotizaciones: () => loadCotizaciones(), pedidos: loadPedidos, productos: loadProductos, categorias: loadCategorias })[view]?.();
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-view],[data-go]"); if (b) go(b.dataset.view || b.dataset.go);
@@ -263,7 +263,8 @@ $("passForm").addEventListener("submit", async e => {
 });
 
 // ---------- Inicio ----------
-(async () => {
+// Espera a que carguen todos los scripts del panel (cotizaciones.js va después de este)
+addEventListener("DOMContentLoaded", async () => {
   try {
     const s = await fetch("/api/admin/estado", { credentials: "same-origin" }).then(r => r.json());
     if (s.usuario) enter(s.usuario); else showLogin(s.necesitaRegistro);
@@ -271,4 +272,4 @@ $("passForm").addEventListener("submit", async e => {
     document.body.innerHTML = `<p style="padding:40px;font-family:sans-serif">El panel necesita el servidor de Worktech. Ejecútalo con <code>node server.js</code> y abre <code>http://localhost:5173/admin.html</code>.</p>`;
   }
   paintIcons();
-})();
+});
